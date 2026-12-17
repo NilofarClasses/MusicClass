@@ -361,26 +361,86 @@ body {
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<section id="home-slider" style="position:relative;width:100%;overflow:hidden;">
-  <img class="slide" src="assets/hero-slide-1.webp" fetchpriority="high" loading="eager" decoding="async"><img class="slide" src="assets/hero-slide-2.webp" loading="lazy" decoding="async"><img class="slide" src="assets/hero-slide-3.webp" loading="lazy" decoding="async"><img class="slide" src="assets/hero-slide-4.webp" loading="lazy" decoding="async"><img class="slide" src="assets/hero-slide-5.webp" loading="lazy" decoding="async">
+
+<section id="home-slider">
+  <img class="slide"
+       src="hero-slide-1.webp"
+       alt="Nilofar Naaz performing on stage"
+       width="1200" height="675"
+       fetchpriority="high"
+       loading="eager">
+
+  <img class="slide"
+       src="hero-slide-2.webp"
+       alt="Nilofar Music Classes banner"
+       width="1200" height="675"
+       loading="lazy">
+
+  <img class="slide"
+       src="hero-slide-3.webp"
+       alt="Nilofar Music Classes banner"
+       width="1200" height="675"
+       loading="lazy">
+
+  <img class="slide"
+       src="hero-slide-4.webp"
+       alt="Nilofar Music Classes banner"
+       width="1200" height="675"
+       loading="lazy">
+
+  <img class="slide"
+       src="hero-slide-5.webp"
+       alt="Nilofar Music Classes banner"
+       width="1200" height="675"
+       loading="lazy">
 </section>
+
+<style>
+#home-slider {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+
+#home-slider .slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+#home-slider .slide.active {
+  display: block;
+}
+</style>
 
 <script>
 (() => {
-  const slides = document.querySelectorAll("#home-slider .slide");
+  const slides = document.querySelectorAll(
+    "#home-slider .slide"
+  );
+
   if (!slides.length) return;
+
   let current = 0;
-  slides.forEach((slide, index) => { slide.hidden = index !== 0; });
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+  }
+
+  showSlide(current);
+
   if (slides.length > 1) {
-    window.setInterval(() => {
-      slides[current].hidden = true;
+    setInterval(() => {
       current = (current + 1) % slides.length;
-      slides[current].hidden = false;
-    }, 3000);
+      showSlide(current);
+    }, 4000);
   }
 })();
 </script>
-
 
 <header>
 <div class="logo">
